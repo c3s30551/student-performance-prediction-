@@ -1,0 +1,115 @@
+## Student Performance Prediction System
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import LabelEncoder
+from sklearn.metrics import accuracy_score, classification_report
+from sklearn.tree import DecisionTreeClassifier
+
+
+
+Display dataset
+
+data = {
+    'attendance': [85, 70, 90, 60, 75, 95, 55, 80, 65, 88],
+    'study_hours': [3, 2, 4, 1, 2, 5, 1, 3, 2, 4],
+    'previous_score': [78, 65, 88, 55, 60, 92, 50, 75, 58, 85],
+    'extra_classes': ['Yes', 'No', 'Yes', 'No', 'No', 'Yes', 'No', 'Yes', 'No', 'Yes'],
+    'performance': ['Pass', 'Fail', 'Pass', 'Fail', 'Fail', 'Pass', 'Fail', 'Pass', 'Fail', 'Pass']
+}
+
+df = pd.DataFrame(data)
+
+
+Display dataset
+
+print("Dataset Preview:")
+print(df.head())
+
+
+
+Encode categorical values
+
+encoder = LabelEncoder()	
+df['extra_classes'] = encoder.fit_transform(df['extra_classes'])
+df['performance'] = encoder.fit_transform(df['performance'])
+
+
+Feature selection
+
+X = df[['attendance', 'study_hours', 'previous_score', 'extra_classes']]
+y = df['performance']
+
+
+Split dataset into training and testing
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, random_state=42
+)
+
+
+
+ Train Machine Learning Model
+
+model = DecisionTreeClassifier()
+model.fit(X_train, y_train)
+
+
+
+ Test the model
+
+y_pred = model.predict(X_test)
+
+Evaluate model
+
+accuracy = accuracy_score(y_test, y_pred)
+print("\nModel Accuracy:", accuracy)
+
+print("\nClassification Report:")
+print(classification_report(y_test, y_pred))
+
+
+: Visualize feature 
+
+feature_importance = model.feature_importances_
+features = X.columns
+
+plt.figure()
+plt.bar(features, feature_importance)		
+plt.title("Feature Importance")
+plt.xlabel("Features")
+plt.ylabel("Importance")
+plt.show()
+
+
+
+Predict new student performance
+
+import numpy as np
+
+
+new_student = np.array([[82, 3, 80, 1]])
+
+prediction = model.predict(new_student)
+
+if prediction[0] == 1:
+    print("\nPrediction: Student will PASS")
+else:
+    print("\nPrediction: Student may FAIL")
+
+
+
+
+
+new_student = np.array([[82, 3, 80, 1]])
+prediction = model.predict(new_student)
+
+if prediction[0] == 1:
+    print("\nPrediction: Student will PASS")
+else:
+    print("\nPrediction: Student may FAIL")
+
